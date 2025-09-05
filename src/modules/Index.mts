@@ -1,1 +1,0 @@
-//The front gate of the integration, can direct different requests to their needed functions.
