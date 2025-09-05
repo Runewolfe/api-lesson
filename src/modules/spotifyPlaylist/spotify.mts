@@ -11,10 +11,25 @@ export default class Spotify {
   private url: string;
   private access_token: string;
   private expiration: number;
+  private clientId: string;
+  private clientSecret: string;
 
-  constructor(url: string) {
-    assert.ok(url, "url was not included in constructor");
+  constructor({
+    url,
+    clientId,
+    clientSecret,
+  }: {
+    url: string;
+    clientId: string;
+    clientSecret: string;
+  }) {
+    assert.ok(
+      url && clientId && clientSecret,
+      "input arguements were not truthy",
+    );
     this.url = url;
+    this.clientId = clientId;
+    this.clientSecret = clientSecret;
     this.access_token = "";
     this.expiration = 0;
   }
@@ -89,6 +104,12 @@ export default class Spotify {
     payload.response = body;
     return payload;
   }
+
+  public async getPlaylist(id: string): Promise<SpotifyResponse> {
+    const payload: SpotifyResponse = { response: undefined, err: undefined };
+    console.log("Pretending");
+    return payload;
+  }
 }
 
 function isValidAccessTokenResponse(body: any): boolean {
@@ -99,4 +120,3 @@ function isValidAccessTokenResponse(body: any): boolean {
   ) return true;
   return false;
 }
-
